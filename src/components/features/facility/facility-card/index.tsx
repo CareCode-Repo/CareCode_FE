@@ -40,9 +40,17 @@ const FacilityCard = ({
     }
   }
   return (
+    // 안에 제목(h3)·정의 목록이 있어 button 으로 감싸면 구조가 깨진다. role 은 두고 키보드 동작을 채운다.
     <div
       role="button"
-      className="flex w-[18rem] cursor-pointer items-center justify-between rounded-lg bg-gray-100 p-4.5 transition-colors hover:bg-gray-200"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        // Space 는 그대로 두면 화면이 스크롤된다.
+        e.preventDefault()
+        onClick?.()
+      }}
+      className="flex w-[18rem] cursor-pointer items-center justify-between rounded-lg bg-gray-100 p-4.5 transition-colors hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-green-900 focus-visible:outline-none"
       onClick={onClick}
     >
       <div className="flex flex-col">

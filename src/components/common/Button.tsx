@@ -30,7 +30,11 @@ const Button = ({
           'w-full px-2.5 py-3.5': size === 'small',
         },
         {
-          'bg-green-600 text-gray-100 hover:bg-green-700 focus-visible:ring-green-700 disabled:bg-green-200':
+          /*
+           * 흰 글자(gray-100)는 green-600 위에서 2.21:1 이라 미달이었다.
+           * 밝은 초록(브랜드)은 지키고 글자를 gray-900 으로 내려 6.69:1 로 올렸다.
+           */
+          'bg-green-600 text-gray-900 hover:bg-green-700 focus-visible:ring-green-700 disabled:bg-green-200':
             color === 'green',
           'bg-gray-200 text-gray-600 hover:bg-gray-300 focus-visible:ring-gray-500 disabled:bg-gray-100 disabled:text-gray-400':
             color === 'gray',

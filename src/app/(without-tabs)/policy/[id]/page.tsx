@@ -138,7 +138,7 @@ const PolicyDetailPage = ({ params }: { params: Promise<{ id: string }> }): Reac
             href={getPolicyApplyUrl(policyId)}
             target="_blank"
             rel="noreferrer"
-            className="text-t1-semibold block w-full rounded-xl bg-green-600 py-4.5 text-center text-gray-100 transition-colors hover:bg-green-700"
+            className="text-t1-semibold block w-full rounded-xl bg-green-600 py-4.5 text-center text-gray-900 transition-colors hover:bg-green-700"
           >
             신청하기
           </a>

@@ -24,10 +24,10 @@ export const TabItem = ({ title, icon: Icon, url, selected }: TabItemProps): Rea
         className="flex flex-1 flex-col items-center justify-center gap-1 rounded focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:outline-none"
       >
         <Icon
-          className={clsx('size-8', selected ? 'fill-green-500' : 'fill-gray-700')}
+          className={clsx('size-8', selected ? 'fill-green-900' : 'fill-gray-700')}
           aria-hidden
         />
-        <span className={clsx('text-c1-regular', selected ? 'text-green-600' : 'text-gray-700')}>
+        <span className={clsx('text-c1-regular', selected ? 'text-green-900' : 'text-gray-700')}>
           {title}
         </span>
       </Link>
