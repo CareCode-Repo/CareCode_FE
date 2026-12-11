@@ -21,7 +21,19 @@ const PopularPost = ({
   onClick,
 }: PopularPostProps): ReactElement => {
   return (
-    <div className="flex cursor-pointer py-2 hover:bg-gray-100" onClick={onClick}>
+    // onClick 만 단 div 는 키보드로 닿지 못한다. 안에 p 가 있어 button 대신 role 로 낸다.
+    <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        // Space 는 그대로 두면 화면이 스크롤된다.
+        e.preventDefault()
+        onClick?.()
+      }}
+      className="flex cursor-pointer py-2 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-green-900 focus-visible:outline-none"
+      onClick={onClick}
+    >
       <div className="flex min-w-0 flex-1 flex-col gap-1 text-gray-600">
         <p className="text-b2-regular truncate">{content}</p>
         <span className="text-c1-regular">

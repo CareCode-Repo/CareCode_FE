@@ -1,6 +1,6 @@
 'use client'
 import clsx from 'clsx'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { ReactElement } from 'react'
 
 import Chip from '@/components/common/Chip'
@@ -21,16 +21,16 @@ const PolicyCard = ({
   dday,
   className,
 }: PolicyCardProps): ReactElement => {
-  const router = useRouter()
-  const handleClick = () => router.push(`/policy/${id}`)
   return (
-    <div
-      role="button"
+    // role="button" 인 div 는 Tab 으로 닿지도 Enter 로 눌리지도 않았다. 이동이 목적이므로 링크로 낸다.
+    // 새 탭 열기·미리 받아두기도 함께 얻는다.
+    <Link
+      href={`/policy/${id}`}
       className={clsx(
-        'flex cursor-pointer flex-col rounded-lg bg-gray-100 pt-3.5 pr-3.5 pb-[1.125rem] pl-3.5 transition-colors hover:bg-gray-200',
+        'flex flex-col rounded-lg bg-gray-100 pt-3.5 pr-3.5 pb-[1.125rem] pl-3.5 transition-colors hover:bg-gray-200',
+        'focus-visible:ring-2 focus-visible:ring-green-900 focus-visible:outline-none',
         className,
       )}
-      onClick={handleClick}
     >
       <div className="flex items-center gap-2.5">
         <Chip color={getChipColor(type)}>{(dday && `D-${dday}`) || type}</Chip>
@@ -47,7 +47,7 @@ const PolicyCard = ({
         <DescriptionItem title="연령" content={targetAge} />
         <DescriptionItem title="신청기간" content={applicationPeriod} />
       </dl>
-    </div>
+    </Link>
   )
 }
 

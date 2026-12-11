@@ -25,6 +25,47 @@ import {
 
 const PAGE_SIZE = 20
 
+interface FacilityEmptyStateProps {
+  hasKeyword: boolean
+  hasFilter: boolean
+  onReset: () => void
+}
+
+/**
+ * 결과가 0건인 이유에 맞는 문구를 낸다.
+ * 걸린 조건이 없는데도 "검색어를 줄이거나 필터를 해제하라" 고 하면 할 수 있는 일이 없는 안내가 된다.
+ */
+const FacilityEmptyState = ({
+  hasKeyword,
+  hasFilter,
+  onReset,
+}: FacilityEmptyStateProps): ReactElement => {
+  if (!hasKeyword && !hasFilter) {
+    return (
+      <EmptyState
+        title="아직 보여드릴 시설이 없어요"
+        description={'시설 이름이나 지역을 검색해보세요.'}
+      />
+    )
+  }
+
+  const description =
+    hasKeyword && hasFilter
+      ? '검색어를 바꾸거나 필터를 해제해보세요.'
+      : hasKeyword
+        ? '다른 검색어로 찾아보세요.'
+        : '선택한 필터를 해제해보세요.'
+
+  return (
+    <EmptyState
+      title="조건에 맞는 시설이 없어요"
+      description={description}
+      actionLabel="조건 초기화"
+      onAction={onReset}
+    />
+  )
+}
+
 const FacilityPage = (): ReactElement => {
   const router = useRouter()
   const { data: popular = [] } = usePopularFacilities()
@@ -92,6 +133,16 @@ const FacilityPage = (): ReactElement => {
   const totalCount = isAdvanced
     ? facilities.length
     : (searchResult?.totalCount ?? facilities.length)
+
+  const hasFilter = selectedType !== null || onlyAvailable || onlySubsidy
+
+  const handleResetConditions = () => {
+    setInputValue('')
+    setKeyword('')
+    setSelectedType(null)
+    setOnlyAvailable(false)
+    setOnlySubsidy(false)
+  }
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -161,9 +212,10 @@ const FacilityPage = (): ReactElement => {
       ) : isError ? (
         <ErrorView content="시설 정보를 불러오지 못했어요." onRetry={() => refetch()} />
       ) : !facilities.length ? (
-        <EmptyState
-          title="조건에 맞는 시설이 없어요"
-          description={'검색어를 줄이거나\n유형 필터를 해제해보세요.'}
+        <FacilityEmptyState
+          hasKeyword={Boolean(keyword)}
+          hasFilter={hasFilter}
+          onReset={handleResetConditions}
         />
       ) : (
         <>
