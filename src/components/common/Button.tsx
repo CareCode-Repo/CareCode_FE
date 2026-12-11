@@ -36,7 +36,8 @@ const Button = ({
            */
           'bg-green-600 text-gray-900 hover:bg-green-700 focus-visible:ring-green-700 disabled:bg-green-200':
             color === 'green',
-          'bg-gray-200 text-gray-600 hover:bg-gray-300 focus-visible:ring-gray-500 disabled:bg-gray-100 disabled:text-gray-400':
+          // gray-600 은 gray-200 위에서 3.97:1 이라 미달이었다. gray-800 으로 내려 올린다.
+          'bg-gray-200 text-gray-800 hover:bg-gray-300 focus-visible:ring-gray-500 disabled:bg-gray-100 disabled:text-gray-700':
             color === 'gray',
           // `red-400` 은 테마에 없어 Tailwind 기본 팔레트로 새어 나가고 있었다.
           'bg-red focus-visible:ring-red text-white hover:opacity-90 disabled:opacity-50':
