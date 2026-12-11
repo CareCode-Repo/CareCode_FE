@@ -55,7 +55,7 @@ const CommunityPostEdit = (): JSX.Element => {
         />
         <button
           onClick={handleEditButton}
-          className="text-t1-semibold flex w-full items-center justify-center rounded-xl bg-green-600 py-[1.125rem] text-center text-gray-100"
+          className="text-t1-semibold flex w-full items-center justify-center rounded-xl bg-green-600 py-[1.125rem] text-center text-gray-900"
         >
           수정하기
         </button>
