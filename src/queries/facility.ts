@@ -16,6 +16,7 @@ import {
   getFacilityById,
   getFacilityReviews,
   getMyBookings,
+  getFacilitiesInRadius,
   getPopularFacilities,
   postAdvancedSearchFacilities,
   postBookFacility,
@@ -31,6 +32,7 @@ import {
   FacilityReviewBody,
   GetFacilitiesByLocationPath,
   GetFacilitiesByTypePath,
+  GetFacilitiesInRadiusQuery,
   GetFacilityByIdPath,
   PostFacilitiesSearchBody,
   PostFacilitiesSearchResponse,
@@ -66,6 +68,11 @@ export const facilityQueries = createQueryKeys('facility', {
   search: (body: PostFacilitiesSearchBody) => ({
     queryKey: ['search', body],
     queryFn: () => postSearchFacilities(body),
+  }),
+
+  radius: (query: GetFacilitiesInRadiusQuery) => ({
+    queryKey: ['radius', query],
+    queryFn: () => getFacilitiesInRadius(query),
   }),
 
   advancedSearch: (body: FacilityAdvancedSearchBody) => ({
@@ -107,6 +114,15 @@ export const useAdvancedFacilitySearch = (
   useQuery({
     ...facilityQueries.advancedSearch(body),
     enabled: enabled && Object.values(body).some((value) => value !== undefined),
+  })
+
+/** 현재 위치 기준 반경 검색. 위치를 아직 모르면(null) 요청하지 않는다. */
+export const useFacilitiesInRadius = (
+  query: GetFacilitiesInRadiusQuery | null,
+): UseQueryResult<Facility[], Error> =>
+  useQuery({
+    ...facilityQueries.radius(query ?? { latitude: 0, longitude: 0, radius: 1 }),
+    enabled: !!query,
   })
 
 export const useFacilityReviews = (facilityId: number): UseQueryResult<FacilityReview[], Error> =>
